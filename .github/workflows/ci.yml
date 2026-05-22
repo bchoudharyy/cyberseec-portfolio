@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [frontend, backend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: |
+          cd ${{ matrix.service }}
+          npm install
+      - name: Run typecheck
+        run: |
+          cd ${{ matrix.service }}
+          npm run typecheck
+      - name: Run lint
+        run: |
+          cd ${{ matrix.service }}
+          npm run lint

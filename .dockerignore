@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+.env
+**/node_modules
+**/dist
+**/.next
+**/.git
+**/.github

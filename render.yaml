@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: cybersecure-portfolio-backend
+    env: node
+    plan: free
+    root: backend
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: CLIENT_URL
+        value: https://cybersecure-portfolio-frontend.onrender.com
+
+  - type: web
+    name: cybersecure-portfolio-frontend
+    env: node
+    plan: free
+    root: frontend
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        value: https://cybersecure-portfolio-backend.onrender.com/api
